@@ -1,0 +1,38 @@
+{
+  "name": "@brrenat/gh-app-auth-cli",
+  "version": "0.1.0",
+  "description": "Mint GitHub App installation tokens from the command line: one line in any CI, no personal access tokens, no dependencies.",
+  "keywords": [
+    "github",
+    "github-app",
+    "installation-token",
+    "ci",
+    "semaphore",
+    "circleci",
+    "semantic-release",
+    "cli"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "gh-app-auth": "bin/gh-app-auth.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
