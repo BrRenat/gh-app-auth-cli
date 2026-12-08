@@ -31,7 +31,10 @@ GitHub → your organization → **Settings → Developer settings → GitHub Ap
 3. **Where can this GitHub App be installed?** Only on this account.
 4. Create it, note the **App ID**, and under **Private keys** click
    **Generate a private key** — a `.pem` file downloads.
-5. **Install App** → your organization → *Only select repositories*.
+5. **Install App** → your organization → *All repositories* to use one app
+   across every project, or *Only select repositories*. Either way, each
+   token this tool mints is limited to the one repository the job runs for
+   (unless you pass `--all-repos`).
 
 If the job pushes to a protected branch (semantic-release's changelog commit),
 add the app to that branch rule's or ruleset's **bypass list**.
@@ -169,7 +172,14 @@ Also exported: `createAppJwt`, `listInstallations`, `revokeToken`,
 
 - The private key can mint tokens for every repository the app is installed
   on: keep it in your CI's secret store, never in the repository.
-- Install the app on the repositories that need it, not the whole organization.
+- Installing on the whole organization is fine; the key's reach is what to
+  guard. Limit which CI projects can read the secret (Semaphore: the
+  organization secret's access policy; CircleCI: a restricted context), turn
+  off debug/SSH sessions for jobs that use it, and never expose it to builds
+  of pull requests from forks.
+- Grant the app only the permissions your jobs need, and narrow a single
+  token further with `--permissions`. If some repositories need a stricter
+  boundary, give them their own app and secret.
 - Pin the version in CI (`npx -y @brrenat/gh-app-auth-cli@0.1.0 …`) so a new
   release can't change what runs with your key.
 
